@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HC Lucky Spin TV</title>
+    <link rel="stylesheet" href="tv.css" />
+</head>
+<body>
+    <div id="tv-root" class="tv-root">
+        <!-- Left Branding Panel (Forza Horizon Style) -->
+        <aside class="brand-panel">
+            <div class="brand-geo-stripe"></div>
+            <div class="brand-geo-stripe brand-geo-stripe-2"></div>
+
+            <div class="brand-center">
+                <div class="brand-title">
+                    <span id="brand-top">CAR</span>
+                    <span id="brand-bottom">SPIN</span>
+                </div>
+                <div class="brand-accent">
+                    <span class="accent-bar"></span>
+                    <span class="accent-tick"></span>
+                    <span class="accent-tick"></span>
+                </div>
+            </div>
+
+            <div id="brand-prompt" class="brand-prompt">
+                <span id="key-badge" class="key-badge">SPACE</span>
+                <span id="action-label" class="action-label">Spin</span>
+            </div>
+
+            <div id="spinner-badge" class="spinner-badge">
+                <span class="spinner-tag">ĐANG QUAY</span>
+                <span id="spinner-name" class="spinner-name">PLAYER</span>
+            </div>
+        </aside>
+
+        <!-- 3 Vertical Reel Columns -->
+        <main class="reels-stage">
+            <div class="payline-markers">
+                <span class="payline-arrow payline-left"></span>
+                <span class="payline-arrow payline-right"></span>
+            </div>
+
+            <div class="reel-col" data-col="0">
+                <div class="reel-viewport">
+                    <div class="reel-track" id="reel-track-0"></div>
+                </div>
+            </div>
+
+            <div class="reel-col" data-col="1">
+                <div class="reel-viewport">
+                    <div class="reel-track" id="reel-track-1"></div>
+                </div>
+            </div>
+
+            <div class="reel-col" data-col="2">
+                <div class="reel-viewport">
+                    <div class="reel-track" id="reel-track-2"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="tv.js"></script>
+</body>
+</html>

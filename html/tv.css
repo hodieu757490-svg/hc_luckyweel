@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800;1,900&family=Montserrat:ital,wght@0,600;0,800;1,700;1,900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+html, body {
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    background: #0d0e13;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+}
+
+.tv-root {
+    width: 1280px;
+    height: 720px;
+    display: flex;
+    background: #0d0e13;
+    position: relative;
+}
+
+/* =========================================================
+   LEFT BRANDING PANEL (FORZA MUSTARD YELLOW)
+   ========================================================= */
+.brand-panel {
+    width: 282px;
+    height: 720px;
+    background: linear-gradient(165deg, #dcc12b 0%, #cfb222 65%, #bfa21a 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 32px;
+    flex-shrink: 0;
+    border-right: 6px solid #0d0e13;
+}
+
+.brand-geo-stripe {
+    position: absolute;
+    right: -48px;
+    bottom: -30px;
+    width: 165px;
+    height: 290px;
+    background: rgba(0, 0, 0, 0.08);
+    transform: skewX(-16deg);
+    pointer-events: none;
+}
+
+.brand-geo-stripe-2 {
+    right: 68px;
+    bottom: -60px;
+    width: 48px;
+    height: 220px;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.brand-center {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 36px;
+}
+
+.brand-title {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 92px;
+    line-height: 0.86;
+    letter-spacing: -1px;
+    color: #171821;
+    text-transform: uppercase;
+}
+
+.brand-accent {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.accent-bar {
+    width: 96px;
+    height: 11px;
+    background: #c61b6c;
+    transform: skewX(-18deg);
+    display: inline-block;
+}
+
+.accent-tick {
+    width: 11px;
+    height: 11px;
+    background: #171821;
+    transform: skewX(-18deg);
+    display: inline-block;
+}
+
+.brand-prompt {
+    position: absolute;
+    left: 28px;
+    bottom: 28px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.tv-root.is-spinning .brand-prompt {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.spinner-badge {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    z-index: 3;
+    background: rgba(23, 24, 33, 0.92);
+    border-left: 5px solid #c61b6c;
+    padding: 10px 14px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+
+.tv-root.is-spinning .spinner-badge {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.spinner-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #f04b9b;
+    text-transform: uppercase;
+}
+
+.spinner-name {
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    font-style: italic;
+    color: #ffffff;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.key-badge {
+    background: #171821;
+    color: #f7f7fa;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 0.6px;
+    padding: 7px 14px;
+    border-radius: 5px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.28);
+}
+
+.action-label {
+    color: #171821;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.2px;
+}
+
+/* =========================================================
+   3 VERTICAL REEL COLUMNS
+   ========================================================= */
+.reels-stage {
+    flex: 1;
+    height: 720px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 0 6px;
+    background: #0d0e13;
+    position: relative;
+}
+
+.payline-markers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.payline-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 12px solid transparent;
+    border-bottom: 12px solid transparent;
+    opacity: 0.9;
+}
+
+.payline-left {
+    left: 0;
+    border-left: 12px solid #ffffff;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+}
+
+.payline-right {
+    right: 0;
+    border-right: 12px solid #ffffff;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+}
+
+.reel-col {
+    width: 100%;
+    height: 720px;
+    overflow: hidden;
+    position: relative;
+    background: #101218;
+}
+
+.reel-viewport {
+    width: 100%;
+    height: 720px;
+    overflow: hidden;
+    position: relative;
+    contain: strict;
+}
+
+.reel-track {
+    width: 100%;
+    will-change: transform;
+    backface-visibility: hidden;
+    transform: translate3d(0, 0, 0);
+}
+
+.slot-cell {
+    width: 100%;
+    height: 240px;
+    padding: 4px 0;
+    display: flex;
+    contain: layout style;
+}
+
+.reward-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.14);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.reward-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 42%, rgba(0, 0, 0, 0.08) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Rarity Themes matching Forza Horizon 5 video */
+.rarity-common {
+    background: linear-gradient(180deg, #6cc9b0 0%, #3d9a84 100%);
+}
+.rarity-common .card-footer {
+    background: #1c5f4e;
+}
+
+.rarity-rare {
+    background: linear-gradient(180deg, #6ab5e6 0%, #3b83bc 100%);
+}
+.rarity-rare .card-footer {
+    background: #174c7d;
+}
+
+.rarity-epic {
+    background: linear-gradient(180deg, #a983dd 0%, #7146ad 100%);
+}
+.rarity-epic .card-footer {
+    background: #461f7c;
+}
+
+.rarity-legendary {
+    background: linear-gradient(180deg, #f38884 0%, #d94e58 100%);
+}
+.rarity-legendary .card-footer {
+    background: #9f1b2a;
+}
+
+/* Active Landed Middle Card Highlight */
+.reward-card.winner-active {
+    border: 4px solid #ffffff;
+    box-shadow:
+        inset 0 0 22px rgba(255, 255, 255, 0.35),
+        0 0 24px rgba(255, 255, 255, 0.85);
+    z-index: 10;
+}
+
+.card-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px 0 14px;
+}
+
+.card-category {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: rgba(16, 18, 26, 0.85);
+}
+
+.rarity-ticks {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.r-tick {
+    width: 4px;
+    height: 11px;
+    background: rgba(16, 18, 26, 0.72);
+    transform: skewX(-20deg);
+    display: inline-block;
+}
+
+.card-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 18px;
+    min-height: 0;
+}
+
+.card-img {
+    max-width: 78%;
+    max-height: 126px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.42));
+}
+
+.card-footer {
+    position: relative;
+    z-index: 2;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.card-name {
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 26px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-subname {
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 17px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+    white-space: nowrap;
+}

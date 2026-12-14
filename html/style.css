@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,900&family=Montserrat:ital,wght@0,600;0,700;0,800;1,700;1,900&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Montserrat', 'Segoe UI', sans-serif;
+}
+
+.popup-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 9, 14, 0.72);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+
+.popup-backdrop.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.win-modal {
+    width: 440px;
+    background: #14151c;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+    overflow: hidden;
+    animation: modalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.win-header {
+    background: linear-gradient(90deg, #9d135b 0%, #df1d7e 100%);
+    padding: 14px 18px;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.win-steps {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.step-pill {
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.28);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.step-pill.active {
+    background: #ffffff;
+    color: #b81868;
+    transform: scale(1.08);
+}
+
+.step-pill.done {
+    background: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+}
+
+.popup-card.card-enter {
+    animation: cardSlideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(18px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+.win-body {
+    padding: 16px;
+    background: #14151c;
+}
+
+.win-card-slot {
+    width: 100%;
+    height: 256px;
+}
+
+/* Reward card inside popup (matches TV card exactly) */
+.popup-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.popup-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(125deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(0, 0, 0, 0.08) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.rarity-common {
+    background: linear-gradient(180deg, #6cc9b0 0%, #3d9a84 100%);
+}
+.rarity-common .card-footer {
+    background: #1c5f4e;
+}
+
+.rarity-rare {
+    background: linear-gradient(180deg, #6ab5e6 0%, #3b83bc 100%);
+}
+.rarity-rare .card-footer {
+    background: #174c7d;
+}
+
+.rarity-epic {
+    background: linear-gradient(180deg, #a983dd 0%, #7146ad 100%);
+}
+.rarity-epic .card-footer {
+    background: #461f7c;
+}
+
+.rarity-legendary {
+    background: linear-gradient(180deg, #f38884 0%, #d94e58 100%);
+}
+.rarity-legendary .card-footer {
+    background: #9f1b2a;
+}
+
+.card-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px 0 16px;
+}
+
+.card-category {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: rgba(16, 18, 26, 0.85);
+}
+
+.rarity-ticks {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.r-tick {
+    width: 4px;
+    height: 11px;
+    background: rgba(16, 18, 26, 0.72);
+    transform: skewX(-20deg);
+    display: inline-block;
+}
+
+.card-body {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    min-height: 0;
+}
+
+.card-img {
+    max-width: 76%;
+    max-height: 138px;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 16px rgba(0, 0, 0, 0.45));
+}
+
+.card-footer {
+    position: relative;
+    z-index: 2;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.card-name {
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 28px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.card-subname {
+    font-family: 'Barlow Condensed', 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: 18px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Action Buttons (Forza Keep / Sell style) */
+.win-actions {
+    display: flex;
+    gap: 10px;
+    padding: 0 16px 16px 16px;
+    background: #14151c;
+}
+
+.btn {
+    flex: 1;
+    height: 44px;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn-keep {
+    background: linear-gradient(90deg, #a81461 0%, #d41c79 100%);
+    color: #ffffff;
+}
+
+.btn-sell {
+    background: #ffffff;
+    color: #14151c;
+}
+
+.btn-sell.hidden {
+    display: none;
+}
